@@ -17,6 +17,8 @@ https://github.com/slamtec/rplidar_sdk
 
 https://bucket-download.slamtec.com/e680b4e2d99c4349c019553820904f28c7e6ec32/LM108_SLAMTEC_rplidarkit_usermaunal_A1M8_v1.0_en.pdf
 
+https://ev3dev-lang-java.github.io/docs/api/latest/usb-devices/ev3dev/sensors/slamtec/package-summary.html
+
 
 SDK:
 
