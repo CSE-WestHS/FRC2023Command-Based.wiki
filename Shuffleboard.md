@@ -67,6 +67,18 @@ You can add additional tabs by clicking on the plus(+) symbol just to the right 
 
 Since tabs are generated based on the relevant [NetworkTable](https://docs.wpilib.org/en/stable/docs/software/frc-glossary.html#term-NetworkTables), it is not possible to permanently delete them without deleting the table.
 
+One of the most powerful features with tabs is to have them automatically populate new values based on a source prefix that is supplied in the tab Preferences pane. In the above example the Preferences pane has a Source prefix of “SmartDashboard/Shooter” and Auto populate is turned on.
+
+The Tile size in the Tab preferences overrides any global settings in the Shuffleboard preferences. In addition, you can specify the padding between the drawing in the widget and the edge of the of the widget. If you program user interfaces these parameters are usually referred to as horizontal and vertical gap (hgap, vgap).
+
+Currently there is no way to easily move widgets between tabs without deleting it from one tab and dragging the field from the sources hierarchy on the left into the new pane
+
+To create a graph, choose a numeric value and right-click in the heading and select “Show as…” and then choose graph
+
+For related values it is often desirable to show multiple values on the same graph. To do that, simply drag additional values from the NetworkTables source view (left side of the Shuffleboard window) and drop it onto the graph and that value will be added as shown below.
+
+In addition to setting the visible time in the 'Edit properties' the graph can selectively turn sources on and off by turning the switch on and off for each of the sources shown in the properties window
+
 
 
 
