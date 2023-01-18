@@ -79,6 +79,47 @@ For related values it is often desirable to show multiple values on the same gra
 
 In addition to setting the visible time in the 'Edit properties' the graph can selectively turn sources on and off by turning the switch on and off for each of the sources shown in the properties window
 
+If a new recording is desired, such as when a new piece of code or mechanical system is being tested, stop the current recording if it is running, and click the record button
 
+Shuffleboard recordings are in a custom binary format for efficiency. To analyze recorded data without playing it back through the app, Shuffleboard supports data converters to convert the recordings to an arbitrary format. Only a simple CSV converter is shipped with the app, but teams can write custom converters and include them in Shuffleboard plugins.
 
+Converted recordings will be generated in the ~/Shuffleboard/recordings directory, but can be manually selected with the “Change” button.
+
+You can save your layout using the File / Save and File / Save as… menu options. The preferences window has options to cause the previous layout to be automatically applied when Shuffleboard starts. In addition, Shuffleboard will display a “Save layout” window to remind you to save the layout on exit, if the layout has changed
+
+Bugs, issues, and feature requests can be added on the Shuffleboard GitHub page by creating an issue. 
+
+Sample plugin projects that can be used for additional custom widgets and themes can be found on the [Shuffleboard GitHub page](https://github.com/wpilibsuite/shuffleboard/tree/main/example-plugins).
+
+Creating a new tab
+JavaC++
+ShuffleboardTab tab = Shuffleboard.getTab("Tab Title");
+
+Selecting a tab[](https://docs.wpilib.org/en/stable/docs/software/dashboards/shuffleboard/layouts-with-code/using-tabs.html#selecting-a-tab)
+JavaC++
+Shuffleboard.selectTab("Tab Title");
+
+JavaC++
+Shuffleboard.getTab("Numbers")
+     .add("Pi", 3.14);
+If data needs to be updated (for example, the output of some calculation done on the robot), call getEntry() after defining the value, then update it when needed or in a periodic function
+
+Analogous to SmartDashboard.putData, any Sendable object (most sensors, motor controllers, and SendableChoosers) can be added to any tab
+
+Java
+Shuffleboard.getTab("Tab Title")
+     .add("Sendable Title", mySendable);
+
+Call withWidget after add in the call chain:
+
+JavaC++
+Shuffleboard.getTab("Drive")
+ .add("Max Speed", 1)
+ .withWidget(BuiltInWidgets.kNumberSlider) // specify the widget here
+ .getEntry();
+In this example, we configure the “Max Speed” widget to use a slider to modify the values instead of a basic text field
+
+Widgets can be specified by name; however, names are case- and whitespace-sensitive (“Number Slider” is different from “Number slider” and “NumberSlider”). For this reason, it is recommended to use the built in widgets class to specify the widget instead of by raw name. However, a custom widget can only be specified by name or by creating a custom WidgetType for that widget.
+
+Call withSize and withPosition to set the size and position of the widget in the tab.
 
