@@ -1,0 +1,1 @@
+https://github.com/BroncBotz3481/YAGSL/wiki
